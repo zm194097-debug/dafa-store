@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>VANTA | Premium Streetwear</title>
+<style>
+:root{--black:#080808;--panel:#111;--white:#f7f7f5;--muted:#aaa;--line:#292929}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--white);font-family:Arial,"Tahoma",sans-serif}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+.topbar{background:#eee;color:#111;text-align:center;padding:9px 12px;font-size:12px;letter-spacing:.4px}
+header{position:sticky;top:0;z-index:10;background:#080808ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{max-width:1200px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:29px;font-weight:900;letter-spacing:5px;direction:ltr}
+.navlinks{display:flex;gap:25px;font-size:13px;color:#ddd}.navlinks a:hover{color:#aaa}
+.cart-btn,.btn{border:1px solid #eee;background:#f4f4f2;color:#111;padding:11px 17px;cursor:pointer;font-weight:700}
+.cart-btn{background:transparent;color:#fff;border-color:#555}
+.hero{min-height:540px;display:grid;grid-template-columns:1.05fr .95fr;background:linear-gradient(110deg,#090909 45%,#171717);overflow:hidden}
+.hero-copy{padding:90px max(30px,calc((100vw - 1160px)/2));display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.kicker{font-size:11px;letter-spacing:3px;color:#aaa;direction:ltr}
+h1{font-size:clamp(48px,7vw,88px);line-height:.98;margin:20px 0;letter-spacing:3px;direction:ltr}
+.hero p{color:#bbb;line-height:1.9;max-width:430px;font-size:15px}
+.hero .btn{margin-top:20px;min-width:160px}
+.hero-art{position:relative;min-height:440px;background:radial-gradient(ellipse at 50% 45%,#444 0,#202020 37%,#101010 72%);display:flex;align-items:center;justify-content:center}
+.hero-art img{width:78%;height:88%;object-fit:cover;mix-blend-mode:screen;opacity:.9;filter:grayscale(1);mask-image:linear-gradient(to bottom,black 78%,transparent)}
+.hero-stamp{position:absolute;bottom:30px;left:30px;border:1px solid #777;padding:12px 16px;font-size:10px;letter-spacing:2px;direction:ltr}
+.section{max-width:1200px;margin:auto;padding:75px 22px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#999;direction:ltr}
+h2{font-size:30px;margin:9px 0 0}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.category{height:300px;position:relative;overflow:hidden;background:#181818}
+.category img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);opacity:.78;transition:.4s}
+.category:hover img{transform:scale(1.05);opacity:1}
+.category span{position:absolute;bottom:20px;right:20px;font-size:21px;font-weight:800;direction:ltr}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{background:transparent;color:#ddd;border:1px solid #444;padding:9px 14px;cursor:pointer;font-size:12px}
+.filter.active{background:#eee;color:#111;border-color:#eee}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{background:#111;border:1px solid #202020}
+.product-img{height:260px;background:#1a1a1a;position:relative}
+.product-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.tag{position:absolute;top:12px;right:12px;background:#eee;color:#111;padding:6px 9px;font-size:10px}
+.product-info{padding:15px}
+.product-info h3{font-size:15px;margin:0 0 9px}
+.product-info p{color:#aaa;font-size:12px;margin:0 0 12px}
+.price{font-weight:700;direction:ltr;text-align:right}
+.add{width:100%;margin-top:13px;background:transparent;border:1px solid #555;color:#fff;padding:10px;cursor:pointer}
+.add:hover{background:#eee;color:#111}
+.promo{background:#eee;color:#111;padding:55px 25px;text-align:center}
+.promo h2{font-size:clamp(28px,5vw,48px);letter-spacing:2px;direction:ltr}
+.promo p{color:#444;line-height:1.8}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.benefit{border:1px solid #292929;padding:25px;text-align:center}
+.benefit strong{display:block;margin:12px 0;font-size:15px}.benefit span{color:#999;font-size:12px}
+footer{border-top:1px solid var(--line);padding:40px 22px;color:#aaa}
+.footer-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+.footer-logo{font-size:25px;letter-spacing:4px;color:#fff;direction:ltr}
+.overlay{position:fixed;inset:0;background:#000a;z-index:20;display:none}
+.drawer{position:fixed;top:0;left:0;height:100%;width:min(440px,100%);background:#101010;z-index:21;padding:22px;transform:translateX(-105%);transition:.3s;overflow:auto}
+.drawer.open{transform:translateX(0)}.overlay.show{display:block}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;padding-bottom:15px}
+.close{background:none;border:0;color:#fff;font-size:25px;cursor:pointer}
+.cart-item{display:flex;justify-content:space-between;gap:10px;padding:15px 0;border-bottom:1px solid #333;font-size:13px}
+.cart-item button{background:none;color:#aaa;border:0;cursor:pointer}
+.total{display:flex;justify-content:space-between;margin:20px 0;font-weight:bold}
+.checkout{display:none;border-top:1px solid #333;padding-top:18px}
+.checkout label{display:block;font-size:12px;color:#bbb;margin:12px 0 6px}
+.checkout input,.checkout select,.checkout textarea{width:100%;background:#191919;border:1px solid #444;color:#fff;padding:12px;outline:none}
+.checkout .btn{width:100%;margin-top:15px}
+.notice{font-size:11px;color:#aaa;line-height:1.7;margin-top:12px}
+.empty{color:#999;padding:25px 0;font-size:13px}
+
+/* Product-led editorial layout inspired by the supplied reference */
+.product-hero{background:#efefed;color:#111;display:grid;grid-template-columns:1.08fr .92fr;gap:12px;padding:18px 2.2vw 42px;min-height:590px}
+.product-gallery{display:grid;grid-template-columns:1.8fr 1fr;gap:8px;min-height:500px}
+.main-product-photo{position:relative;background:#dededc;min-height:500px;overflow:hidden}
+.main-product-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;filter:grayscale(1)}
+.side-product-photos{display:grid;grid-template-rows:1fr 1fr;gap:8px}
+.side-product-photos img{width:100%;height:100%;min-height:0;object-fit:cover;background:#ddd;filter:grayscale(1)}
+.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border:1px solid #aaa;background:#eee9;color:#111;font-size:22px;cursor:pointer}
+.gallery-arrow.prev{left:12px}.gallery-arrow.next{right:12px}
+.gallery-count{position:absolute;bottom:14px;left:14px;background:#eee;color:#111;padding:6px 9px;font-size:10px;direction:ltr}
+.product-detail{position:relative;padding:28px clamp(12px,3vw,48px);display:flex;flex-direction:column;justify-content:center}
+.breadcrumbs{font-size:10px;color:#777;margin-bottom:48px}.breadcrumbs span{padding:0 8px;color:#aaa}
+.detail-topline{display:flex;justify-content:space-between;align-items:center}.detail-topline .eyebrow{color:#666}
+.stock{font-size:10px;color:#555}
+.product-detail h1{font-size:clamp(28px,3.1vw,48px);line-height:1.05;letter-spacing:-1px;margin:17px 0 8px;font-weight:900}
+.detail-price{font-size:22px;font-weight:800;direction:ltr;text-align:right}.detail-price small{font-size:12px}
+.detail-description{font-size:12px;color:#666;line-height:1.9;max-width:430px;margin:15px 0 22px}
+.detail-option{border-top:1px solid #d1d1cf;padding:15px 0}
+.option-title{display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:12px}
+.option-title span:last-child{color:#777;font-weight:400}
+.swatches,.sizes{display:flex;gap:9px;direction:ltr}
+.swatch{width:22px;height:22px;border-radius:0;background:var(--swatch);border:1px solid #bbb;cursor:pointer;outline:1px solid transparent;outline-offset:3px}
+.swatch.selected{outline-color:#111}
+.sizes button{width:34px;height:32px;border:1px solid #c5c5c3;background:transparent;color:#111;font-size:11px;cursor:pointer}
+.sizes button.selected{background:#111;color:#fff;border-color:#111}
+.quantity-row{display:flex;justify-content:space-between;align-items:center}
+.quantity-row .option-title{margin:0}
+.quantity-control{display:flex;align-items:center;border:1px solid #c5c5c3;direction:ltr}
+.quantity-control button{background:none;border:0;padding:7px 13px;cursor:pointer}.quantity-control span{min-width:28px;text-align:center;font-size:12px}
+.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.outline-action,.dark-action{padding:13px 10px;font-size:11px;font-weight:800;cursor:pointer}
+.outline-action{background:transparent;border:1px solid #888;color:#111}.dark-action{background:#090909;border:1px solid #090909;color:#fff}
+.hero-actions span{padding-right:8px}.detail-note{font-size:10px;color:#777;text-align:center;margin-top:14px}
+.best-sellers{background:#080808;color:#f7f7f5;padding:58px 2.2vw 70px}
+.best-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:27px}
+.best-heading h2{font-size:clamp(28px,4vw,46px);margin-top:9px;font-weight:900}
+.slider-controls{display:flex;gap:5px}.slider-controls button{width:34px;height:34px;background:transparent;border:1px solid #444;color:#fff;font-size:20px;cursor:pointer}
+.best-products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.product{background:transparent;border:0;min-width:0}
+.product-img{height:auto;aspect-ratio:1/1;background:#e5e5e3}
+.product-img img{filter:grayscale(1);object-fit:cover}
+.product-info{padding:12px 2px}
+.product-info h3{font-size:12px;letter-spacing:.4px;direction:ltr;text-align:left;text-transform:uppercase}
+.product-info p{font-size:10px;color:#aaa}
+.product-info .price{font-size:11px;text-align:left;color:#eee}
+.add{border-color:#555;font-size:10px;padding:9px}
+.all-products-link{text-align:center;margin-top:28px;font-size:11px;color:#ddd}
+.all-products-link span{padding-right:8px}
+.category-strip{background:#111;color:#eee;padding:48px 2.2vw;display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:20px;align-items:center;border-top:1px solid #292929}
+.category-strip h2{font-size:25px}.category-strip>a{border-top:1px solid #444;padding:17px 0;font-size:14px;display:flex;gap:12px;align-items:center}
+.category-strip>a span{font-size:10px;color:#888}.category-strip>a b{margin-right:auto}
+.editorial-footer{background:#080808;color:#aaa;padding:0 2.2vw 22px;overflow:hidden}
+.giant-wordmark{font-size:clamp(120px,28vw,390px);font-weight:1000;letter-spacing:-.075em;line-height:.95;color:#f1f1ef;text-align:center;direction:ltr;white-space:nowrap;overflow:hidden;margin:10px -2vw 35px}
+.footer-columns{display:grid;grid-template-columns:repeat(4,1fr) 1.5fr;gap:18px;border-top:1px solid #292929;padding:22px 0}
+.footer-columns>div{display:flex;flex-direction:column;gap:10px;border-left:1px solid #292929;padding-left:15px;font-size:10px}
+.footer-columns b{color:#eee;font-size:11px;margin-bottom:8px}
+.footer-columns a{color:#999}.footer-columns a:hover{color:#fff}
+.newsletter p{font-size:10px;line-height:1.7}
+.newsletter form{display:flex;border:1px solid #555}.newsletter input{min-width:0;width:100%;background:transparent;border:0;padding:11px;color:#fff;font-size:10px}.newsletter button{background:transparent;border:0;color:#fff;padding:0 13px;cursor:pointer}
+.copyright{border-top:1px solid #292929;padding-top:16px;display:flex;justify-content:space-between;font-size:9px}
+
+@media(max-width:800px){.navlinks{display:none}.hero{grid-template-columns:1fr}.hero-copy{padding:65px 25px 40px}.hero-art{min-height:310px}.categories{grid-template-columns:1fr 1fr}.category{height:230px}.products{grid-template-columns:repeat(2,1fr)}.product-img{height:220px}.benefits{grid-template-columns:1fr}.section{padding:55px 16px}}
+@media(max-width:420px){.categories{grid-template-columns:1fr}.category{height:250px}.products{gap:10px}.product-img{height:185px}.product-info{padding:11px}.logo{font-size:24px}}
+
+@media(max-width:800px){
+.product-hero{grid-template-columns:1fr;padding:10px 12px 28px}
+.product-gallery{min-height:340px;grid-template-columns:1.5fr 1fr}
+.main-product-photo{min-height:340px}
+.product-detail{padding:22px 10px}
+.breadcrumbs{margin-bottom:22px}
+.best-products{grid-template-columns:repeat(2,1fr);gap:16px 10px}
+.category-strip{grid-template-columns:1fr 1fr}
+.category-title{grid-column:1/-1}
+.footer-columns{grid-template-columns:repeat(2,1fr)}
+.newsletter{grid-column:1/-1}
+.giant-wordmark{font-size:28vw}
+}
+@media(max-width:420px){
+.product-gallery{grid-template-columns:1fr  .7fr;min-height:280px}
+.main-product-photo{min-height:280px}
+.side-product-photos img{min-height:0}
+.product-detail h1{font-size:29px}
+.hero-actions{grid-template-columns:1fr}
+.category-strip{grid-template-columns:1fr}
+.category-title{grid-column:auto}
+.footer-columns{grid-template-columns:1fr 1fr}
+.copyright{gap:10px;flex-direction:column}
+}
+
+</style>
+</head>
+<body>
+<div class="topbar">شحن لجميع محافظات مصر • اكتشف مجموعة VANTA الجديدة</div>
+<header><nav class="nav">
+  <a class="logo" href="#">VANTA</a>
+  <div class="navlinks"><a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#shop">المتجر</a><a href="#about">عن VANTA</a></div>
+  <button class="cart-btn" onclick="openCart()">السلة <span id="cartCount">0</span></button>
+</nav></header>
+<main>
+<section class="product-hero" id="home">
+  <div class="product-gallery">
+    <div class="main-product-photo">
+      <img id="mainProductImage" src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1200&q=90" alt="VANTA Essential Hoodie">
+      <button class="gallery-arrow prev" onclick="changeHeroImage(-1)" aria-label="الصورة السابقة">‹</button>
+      <button class="gallery-arrow next" onclick="changeHeroImage(1)" aria-label="الصورة التالية">›</button>
+      <span class="gallery-count" id="galleryCount">01 / 03</span>
+    </div>
+    <div class="side-product-photos">
+      <img src="https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=700&q=85" alt="تفاصيل المنتج">
+      <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=700&q=85" alt="تنسيق VANTA">
+    </div>
+  </div>
+  <div class="product-detail">
+    <div class="breadcrumbs">الرئيسية <span>/</span> المتجر <span>/</span> المميز</div>
+    <div class="detail-topline"><span class="eyebrow">VANTA / FEATURED</span><span class="stock">متاح للطلب</span></div>
+    <h1 id="heroProductName">VANTA ESSENTIAL HOODIE</h1>
+    <div class="detail-price" id="heroProductPrice">950 <small>ج.م</small></div>
+    <p class="detail-description">هودي بتصميم أساسي وقصة مريحة، مناسب لإطلالتك اليومية. خامة مريحة وتفاصيل بسيطة بهوية VANTA.</p>
+    <div class="detail-option">
+      <div class="option-title"><span>اللون</span><span id="selectedColorName">أسود</span></div>
+      <div class="swatches">
+        <button class="swatch selected" style="--swatch:#171717" aria-label="أسود" onclick="selectColor(this,'أسود')"></button>
+        <button class="swatch" style="--swatch:#999" aria-label="رمادي" onclick="selectColor(this,'رمادي')"></button>
+        <button class="swatch" style="--swatch:#eee" aria-label="أوف وايت" onclick="selectColor(this,'أوف وايت')"></button>
+      </div>
+    </div>
+    <div class="detail-option">
+      <div class="option-title"><span>المقاس</span><span id="selectedSizeName">اختر مقاسك</span></div>
+      <div class="sizes">
+        <button onclick="selectSize(this,'S')">S</button><button onclick="selectSize(this,'M')">M</button><button onclick="selectSize(this,'L')">L</button><button onclick="selectSize(this,'XL')">XL</button><button onclick="selectSize(this,'XXL')">XXL</button>
+      </div>
+    </div>
+    <div class="detail-option quantity-row">
+      <div class="option-title"><span>الكمية</span></div>
+      <div class="quantity-control"><button onclick="changeQty(-1)">−</button><span id="heroQty">1</span><button onclick="changeQty(1)">+</button></div>
+    </div>
+    <div class="hero-actions">
+      <button class="outline-action" onclick="addHeroToCart()">أضف إلى السلة <span>←</span></button>
+      <button class="dark-action" onclick="buyHeroNow()">اطلب الآن <span>←</span></button>
+    </div>
+    <p class="detail-note">توصيل لجميع محافظات مصر · الدفع عند الاستلام متاح</p>
+  </div>
+</section>
+
+<section class="best-sellers" id="shop">
+  <div class="best-heading"><div><div class="eyebrow">VANTA / THE COLLECTION</div><h2>الأكثر مبيعًا</h2></div><div class="slider-controls"><button onclick="scrollProducts(-1)">‹</button><button onclick="scrollProducts(1)">›</button></div></div>
+  <div class="best-products" id="products"></div>
+  <div class="all-products-link"><a href="#categories">استكشف كل المنتجات <span>←</span></a></div>
+</section>
+
+<section class="category-strip" id="categories">
+  <div class="category-title"><span class="eyebrow">FIND YOUR FIT</span><h2>اكتشف الأقسام</h2></div>
+  <a href="#shop" onclick="setFilter('هوديز')"><span>01</span> هوديز <b>↗</b></a>
+  <a href="#shop" onclick="setFilter('ترنجات')"><span>02</span> ترنجات <b>↗</b></a>
+  <a href="#shop" onclick="setFilter('سويت شيرت')"><span>03</span> سويت شيرت <b>↗</b></a>
+</section>
+</main>
+<footer class="editorial-footer">
+  <div class="giant-wordmark">VANTA</div>
+  <div class="footer-columns">
+    <div><b>01. المتجر</b><a href="#shop">كل المنتجات</a><a href="#shop">وصل حديثًا</a><a href="#shop">الأكثر مبيعًا</a></div>
+    <div><b>02. الأقسام</b><a href="#shop" onclick="setFilter('هوديز')">هوديز</a><a href="#shop" onclick="setFilter('ترنجات')">ترنجات</a><a href="#shop" onclick="setFilter('سويت شيرت')">سويت شيرت</a></div>
+    <div><b>03. المساعدة</b><a href="#about">عن VANTA</a><a href="#about">الشحن والتوصيل</a><a href="#about">الاستبدال والاسترجاع</a></div>
+    <div><b>04. تواصل معنا</b><a href="https://wa.me/201031581244">واتساب</a><a href="https://instagram.com/">إنستجرام</a><a href="tel:01031581244" dir="ltr">01031581244</a></div>
+    <div class="newsletter"><b>كن أول من يعرف جديد VANTA</b><p>اشترك لمعرفة أحدث المجموعات والعروض.</p><form onsubmit="event.preventDefault();alert('شكرًا لاشتراكك في VANTA');"><input type="email" placeholder="بريدك الإلكتروني" required><button>←</button></form></div>
+  </div>
+  <div class="copyright"><span>© 2026 VANTA. جميع الحقوق محفوظة.</span><span>OWN YOUR STYLE.</span></div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head"><strong>سلة التسوق</strong><button class="close" onclick="closeCart()">×</button></div>
+  <div id="cartItems"></div>
+  <div class="total"><span>الإجمالي</span><span id="total">0 ج.م</span></div>
+  <button class="btn" style="width:100%" onclick="showCheckout()">إتمام الطلب</button>
+  <form class="checkout" id="checkout" onsubmit="submitOrder(event)">
+    <h3>بيانات التوصيل</h3>
+    <label>الاسم بالكامل</label><input id="customerName" required>
+    <label>رقم الموبايل</label><input id="customerPhone" type="tel" required>
+    <label>المحافظة</label><input id="governorate" required>
+    <label>العنوان بالتفصيل</label><textarea id="address" rows="3" required></textarea>
+    <label>المقاس المفضل / ملاحظات</label><input id="notes">
+    <label>طريقة الدفع</label><select id="payment"><option>الدفع عند الاستلام</option><option>الدفع الإلكتروني (يتم تأكيده بعد تفعيل بوابة الدفع)</option></select>
+    <button class="btn" type="submit">إرسال الطلب عبر واتساب</button>
+    <p class="notice">نسخة تجريبية: الطلب يُرسل إلى واتساب المتجر. الدفع الإلكتروني يحتاج ربط بوابة دفع معتمدة قبل استقبال المدفوعات.</p>
+  </form>
+</aside>
+<script>
+const products=[
+{id:1,name:"VANTA Essential Hoodie",type:"هوديز",price:950,desc:"هودي أساسي • أسود",img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=85"},
+{id:2,name:"VANTA Oversized Hoodie",type:"هوديز",price:1050,desc:"قصة واسعة • رمادي",img:"https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=700&q=85"},
+{id:3,name:"VANTA Classic Tracksuit",type:"ترنجات",price:1650,desc:"ترنج قطعتين • أسود",img:"https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=700&q=85"},
+{id:4,name:"VANTA Sport Tracksuit",type:"ترنجات",price:1750,desc:"ستايل رياضي • رمادي",img:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=85"},
+{id:5,name:"VANTA Essential Sweatshirt",type:"سويت شيرت",price:850,desc:"سويت شيرت • أوف وايت",img:"https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=700&q=85"},
+{id:6,name:"VANTA Minimal Sweatshirt",type:"سويت شيرت",price:900,desc:"سويت شيرت • أسود",img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=85"}
+];
+let cart=[],currentFilter="الكل",heroQty=1,heroSize="",heroColor="أسود",heroImageIndex=0;
+const heroImages=[
+"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1200&q=90",
+"https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=1200&q=90",
+"https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1200&q=90"
+];
+function changeHeroImage(d){heroImageIndex=(heroImageIndex+d+heroImages.length)%heroImages.length;document.getElementById("mainProductImage").src=heroImages[heroImageIndex];document.getElementById("galleryCount").textContent=`0${heroImageIndex+1} / 03`}
+function selectColor(el,color){document.querySelectorAll(".swatch").forEach(x=>x.classList.remove("selected"));el.classList.add("selected");heroColor=color;document.getElementById("selectedColorName").textContent=color}
+function selectSize(el,size){document.querySelectorAll(".sizes button").forEach(x=>x.classList.remove("selected"));el.classList.add("selected");heroSize=size;document.getElementById("selectedSizeName").textContent=size}
+function changeQty(d){heroQty=Math.max(1,Math.min(10,heroQty+d));document.getElementById("heroQty").textContent=heroQty}
+function addHeroToCart(){if(!heroSize){alert("من فضلك اختر المقاس أولًا");return}const p=products[0];const key=p.id+"-"+heroSize+"-"+heroColor;const found=cart.find(x=>x.key===key);if(found)found.qty+=heroQty;else cart.push({...p,key,qty:heroQty,desc:p.desc+" • "+heroColor+" • "+heroSize});updateCart();openCart()}
+function buyHeroNow(){addHeroToCart();showCheckout()}
+function renderProducts(){const list=products.filter(p=>currentFilter==="الكل"||p.type===currentFilter);document.getElementById("products").innerHTML=list.map(p=>`<article class="product"><div class="product-img"><img src="${p.img}" alt="${p.name}"><span class="tag">VANTA</span></div><div class="product-info"><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${p.price.toLocaleString("en-US")} EGP</div><button class="add" onclick="addToCart(${p.id})">أضف إلى السلة +</button></div></article>`).join("")}
+function setFilter(f){currentFilter=f;renderProducts();document.getElementById("shop").scrollIntoView({behavior:"smooth"})}
+function scrollProducts(d){document.getElementById("products").scrollBy({left:d*260,behavior:"smooth"})}
+function addToCart(id){const p=products.find(x=>x.id===id);const found=cart.find(x=>x.id===id&&!x.key);if(found)found.qty++;else cart.push({...p,qty:1});updateCart();openCart()}
+function updateCart(){document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById("total").textContent=cart.reduce((s,x)=>s+x.price*x.qty,0).toLocaleString("en-US")+" ج.م";document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>`<div class="cart-item"><div><strong>${x.name}</strong><div style="color:#999;margin-top:5px">${x.desc||""} · ${x.qty} × ${x.price} ج.م</div></div><button onclick="removeItem('${x.key||x.id}')">حذف</button></div>`).join(""):'<div class="empty">السلة فارغة حاليًا.</div>'}
+function removeItem(key){cart=cart.filter(x=>String(x.key||x.id)!==String(key));updateCart()}
+function openCart(){document.getElementById("drawer").classList.add("open");document.getElementById("overlay").classList.add("show")}
+function closeCart(){document.getElementById("drawer").classList.remove("open");document.getElementById("overlay").classList.remove("show")}
+function showCheckout(){if(!cart.length){alert("أضف منتجًا إلى السلة أولًا");return}document.getElementById("checkout").style.display="block"}
+function submitOrder(e){e.preventDefault();if(!cart.length)return;const items=cart.map(x=>`${x.name} ${x.desc||""} × ${x.qty} = ${x.price*x.qty} جنيه`).join("%0A");const total=cart.reduce((s,x)=>s+x.price*x.qty,0);const msg=`طلب جديد من متجر VANTA%0A${items}%0Aالإجمالي: ${total} جنيه%0Aالاسم: ${encodeURIComponent(document.getElementById("customerName").value)}%0Aالهاتف: ${encodeURIComponent(document.getElementById("customerPhone").value)}%0Aالمحافظة: ${encodeURIComponent(document.getElementById("governorate").value)}%0Aالعنوان: ${encodeURIComponent(document.getElementById("address").value)}%0Aملاحظات: ${encodeURIComponent(document.getElementById("notes").value)}%0Aالدفع: ${encodeURIComponent(document.getElementById("payment").value)}`;window.open("https://wa.me/201031581244?text="+msg,"_blank")}
+renderProducts();updateCart();
+</script>
+</body>
+</html>
