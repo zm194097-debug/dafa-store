@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دفا | هوديز وترنجات</title>
+<meta name="claude:search" content="متجر إلكتروني بالعربية لبيع الهوديز والترنجات. تختار المنتج واللون والمقاس وتضيفه للسلة ثم ترسل الطلب على واتساب. تصميم ستريت وير بخلفية رمادية وألوان هادئة، شبيه بمتاجر الملابس الرياضية الصغيرة.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#dcdde0;--surface:#eceef0;--ink:#1a1d24;--mute:#5b6070;--line:#bfc2c9;--accent:#2b44ff;--on-accent:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#16181d;--surface:#20232a;--ink:#eceef2;--mute:#9aa0b0;--line:#363a45;--accent:#6f82ff;--on-accent:#10131a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#16181d;--surface:#20232a;--ink:#eceef2;--mute:#9aa0b0;--line:#363a45;--accent:#6f82ff;--on-accent:#10131a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Readex Pro",Tahoma,Arial,sans-serif;line-height:1.7}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;max-width:1100px;margin:auto}
+.logo{font-weight:700;font-size:1.5rem;letter-spacing:-.5px}
+.cartbtn{background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:8px 18px;font:inherit;cursor:pointer}
+.hero{max-width:1100px;margin:auto;padding:24px 20px 48px;display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.15;margin:0 0 16px;font-weight:700}
+.hero p{color:var(--mute);max-width:34ch;margin:0 0 24px;font-size:1.05rem}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;padding:12px 26px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.stage{background:var(--surface);border-radius:28px;padding:20px;text-align:center}
+.stage svg{width:100%;max-width:340px;transition:color .3s}
+.sw{display:flex;gap:10px;justify-content:center;margin-top:8px}
+.sw button,.opts button.c{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true],.opts button.c[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:2px}
+.stagecap{color:var(--mute);font-size:.9rem;margin:8px 0 0}
+main{max-width:1100px;margin:auto;padding:0 20px 120px}
+.tabs{display:flex;gap:8px;margin:0 0 20px}
+.tabs button{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:6px 18px;font:inherit;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2{font-size:1.6rem;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.card{background:var(--surface);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card svg{width:100%;height:170px}
+.card h3{margin:0;font-size:1.05rem}
+.price{font-weight:700}
+.opts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.card .btn{margin-top:auto;text-align:center}
+.cart{position:fixed;inset-inline:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));display:none}
+.cart.on{display:block}
+.cart .in{max-width:1100px;margin:auto}
+.cart ul{list-style:none;margin:0 0 10px;padding:0;max-height:22vh;overflow:auto}
+.cart li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.cart li button{background:none;border:0;color:var(--mute);cursor:pointer;font:inherit}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+footer{max-width:1100px;margin:auto;padding:0 20px 140px;color:var(--mute);font-size:.9rem}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.stage{order:-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">دفا</div>
+  <button class="cartbtn" id="cartbtn" aria-label="فتح السلة">السلة (<span id="count">0</span>)</button>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>هوديز وترنجات تلبسها كل يوم</h1>
+    <p>قطن تقيل، خياطة متينة، ومقاسات من S لحد XXL. اختار اللون وشوفه قبل ما تطلب.</p>
+    <a class="btn" href="#shop">تسوّق دلوقتي</a>
+  </div>
+  <div class="stage">
+    <svg id="heroSvg" viewBox="0 0 200 200" role="img" aria-label="هودي بلون قابل للتغيير"><use href="#hoodie"/></svg>
+    <div class="sw" id="heroSw" role="group" aria-label="اختيار لون الهودي"></div>
+    <p class="stagecap" id="heroCap">اللون: أسود</p>
+  </div>
+</section>
+
+<main id="shop">
+  <h2>المنتجات</h2>
+  <div class="tabs" role="group" aria-label="تصفية المنتجات">
+    <button data-f="all" aria-pressed="true">الكل</button>
+    <button data-f="hoodie" aria-pressed="false">هوديز</button>
+    <button data-f="track" aria-pressed="false">ترنجات</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>الدفع عند الاستلام. التوصيل لكل المحافظات خلال 2 إلى 5 أيام.</footer>
+
+<div class="cart" id="cart">
+  <div class="in">
+    <ul id="items"></ul>
+    <div class="row">
+      <strong>الإجمالي: <span id="total">0</span> جنيه</strong>
+      <a class="btn" id="wa" href="#" target="_blank" rel="noopener">أرسل الطلب على واتساب</a>
+    </div>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="hoodie">
+      <path d="M62 44 L84 30 Q100 50 116 30 L138 44 L182 86 L160 114 L146 98 L146 178 L54 178 L54 98 L40 114 L18 86 Z" fill="currentColor"/>
+      <path d="M78 32 Q100 2 122 32 Q100 58 78 32 Z" fill="currentColor"/>
+      <path d="M78 32 Q100 2 122 32 Q100 58 78 32 Z" fill="#000" opacity=".22"/>
+      <rect x="76" y="124" width="48" height="30" rx="8" fill="#000" opacity=".15"/>
+    </g>
+    <g id="track">
+      <path d="M62 14 L138 14 L162 52 L146 64 L138 52 L138 98 L62 98 L62 52 L54 64 L38 52 Z" fill="currentColor"/>
+      <path d="M100 14 V98" stroke="#fff" stroke-width="3" opacity=".6"/>
+      <path d="M66 102 L134 102 L138 192 L108 192 L100 130 L92 192 L62 192 Z" fill="currentColor"/>
+      <path d="M62 14 L138 14" stroke="#000" stroke-width="5" opacity=".2"/>
+    </g>
+  </defs>
+</svg>
+
+<script>
+var WHATSAPP = "201031581244"; // غيّر الرقم برقمك بصيغة دولية بدون +
+var COLORS = {"أسود":"#1c1c20","رمادي":"#8a8f9a","كحلي":"#22305a","زيتي":"#4a5a3c","بيج":"#c9b99a"};
+var PRODUCTS = [
+  {id:1,type:"hoodie",name:"هودي كلاسيك",price:650,colors:["أسود","رمادي","كحلي"]},
+  {id:2,type:"hoodie",name:"هودي أوفر سايز",price:790,colors:["بيج","زيتي","أسود"]},
+  {id:3,type:"hoodie",name:"هودي بسوستة",price:720,colors:["رمادي","كحلي","زيتي"]},
+  {id:4,type:"track",name:"ترنج كامل قطن",price:1150,colors:["رمادي","أسود","كحلي"]},
+  {id:5,type:"track",name:"ترنج رياضي خفيف",price:980,colors:["زيتي","أسود","بيج"]},
+  {id:6,type:"track",name:"ترنج أوفر سايز",price:1290,colors:["بيج","رمادي","كحلي"]}
+];
+var cart = [], filter = "all", picks = {};
+
+function $(id){return document.getElementById(id)}
+function svg(type,color){return '<svg viewBox="0 0 200 200" style="color:'+color+'" aria-hidden="true"><use href="#'+type+'"/></svg>'}
+
+/* hero swatches */
+var heroSw = $("heroSw");
+Object.keys(COLORS).forEach(function(n,i){
+  var b = document.createElement("button");
+  b.style.background = COLORS[n]; b.setAttribute("aria-label",n); b.setAttribute("aria-pressed", i===0);
+  b.onclick = function(){
+    $("heroSvg").style.color = COLORS[n]; $("heroCap").textContent = "اللون: "+n;
+    [].forEach.call(heroSw.children,function(x){x.setAttribute("aria-pressed","false")});
+    b.setAttribute("aria-pressed","true");
+  };
+  heroSw.appendChild(b);
+});
+$("heroSvg").style.color = COLORS["أسود"];
+
+/* product grid */
+function render(){
+  var g = $("grid"); g.innerHTML = "";
+  PRODUCTS.filter(function(p){return filter==="all"||p.type===filter}).forEach(function(p){
+    if(!picks[p.id]) picks[p.id] = p.colors[0];
+    var card = document.createElement("article"); card.className = "card";
+    card.innerHTML = svg(p.type,COLORS[picks[p.id]]) + "<h3>"+p.name+"</h3><div class='price'>"+p.price+" جنيه</div>";
+    var o = document.createElement("div"); o.className = "opts";
+    p.colors.forEach(function(c){
+      var b = document.createElement("button"); b.className = "c"; b.style.background = COLORS[c];
+      b.setAttribute("aria-label",c); b.setAttribute("aria-pressed", picks[p.id]===c);
+      b.onclick = function(){picks[p.id]=c; render()};
+      o.appendChild(b);
+    });
+    var s = document.createElement("select"); s.setAttribute("aria-label","المقاس");
+    ["S","M","L","XL","XXL"].forEach(function(z){var op=document.createElement("option");op.textContent=z;if(z==="L")op.selected=true;s.appendChild(op)});
+    o.appendChild(s); card.appendChild(o);
+    var add = document.createElement("button"); add.className = "btn"; add.textContent = "أضف للسلة";
+    add.onclick = function(){cart.push({name:p.name,price:p.price,color:picks[p.id],size:s.value}); updateCart(true)};
+    card.appendChild(add); g.appendChild(card);
+  });
+}
+[].forEach.call(document.querySelectorAll(".tabs button"),function(b){
+  b.onclick = function(){
+    filter = b.dataset.f;
+    [].forEach.call(document.querySelectorAll(".tabs button"),function(x){x.setAttribute("aria-pressed", x===b)});
+    render();
+  };
+});
+
+/* cart */
+function updateCart(open){
+  $("count").textContent = cart.length;
+  var ul = $("items"); ul.innerHTML = ""; var total = 0, lines = [];
+  cart.forEach(function(it,i){
+    total += it.price;
+    lines.push((i+1)+"- "+it.name+" | "+it.color+" | مقاس "+it.size+" | "+it.price+" جنيه");
+    var li = document.createElement("li");
+    li.innerHTML = "<span>"+it.name+" - "+it.color+" - "+it.size+" - "+it.price+" جنيه</span>";
+    var r = document.createElement("button"); r.textContent = "حذف"; r.setAttribute("aria-label","حذف "+it.name);
+    r.onclick = function(){cart.splice(i,1); updateCart(cart.length>0)};
+    li.appendChild(r); ul.appendChild(li);
+  });
+  $("total").textContent = total;
+  var msg = "أهلاً، عايز أطلب:\n"+lines.join("\n")+"\nالإجمالي: "+total+" جنيه";
+  $("wa").href = "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg);
+  $("cart").classList.toggle("on", cart.length>0 && (open || $("cart").classList.contains("on")));
+}
+$("cartbtn").onclick = function(){ if(cart.length) $("cart").classList.toggle("on") };
+render(); updateCart(false);
+</script>
+</body>
+</html>
